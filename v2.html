@@ -1,0 +1,802 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creatorflow - Automated Video Creation Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: '#1a1a1a',
+                    secondary: '#2d2d2d',
+                    accent: '#6366f1',
+                    success: '#10b981',
+                    warning: '#f59e0b',
+                    danger: '#ef4444'
+                },
+                fontFamily: {
+                    sans: ['Inter', 'system-ui', 'sans-serif']
+                }
+            }
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-white font-sans antialiased">
+    <!-- @COMPONENT: Header [navigation, user profile, notifications] -->
+    <header class="bg-primary border-b border-gray-800 sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-gradient-to-r from-accent to-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-video text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">Creatorflow</span>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">Dashboard</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">Templates</a>
+                    <a href="#" class="text-accent font-medium">Create Video</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">Analytics</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-400 hover:text-white transition-colors">
+                        <i class="fas fa-bell"></i>
+                        <span class="absolute -top-1 -right-1 w-3 h-3 bg-danger rounded-full"></span>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32" alt="User avatar" class="w-8 h-8 rounded-full" data-mock-image="true">
+                        <span class="text-sm text-gray-300 hidden sm:block" data-bind="user.name">Alex Johnson</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: MainContent [video creation workflow] -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Hero Section with One-Click Automation -->
+        <!-- @COMPONENT: AutomationHero [genre input, one-click generation] -->
+        <section class="mb-12">
+            <div class="bg-gradient-to-r from-accent/20 to-purple-600/20 rounded-2xl p-8 border border-gray-800">
+                <div class="text-center mb-8">
+                    <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                        Create Viral Videos in Minutes
+                    </h1>
+                    <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                        AI-powered video generation with trending topics, memes, and professional editing
+                    </p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-secondary/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Content Genre</label>
+                                <select class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-accent focus:ring-1 focus:ring-accent" data-implementation="Should populate with trending genres">
+                                    <option>Tech Reviews</option>
+                                    <option>Gaming Highlights</option>
+                                    <option>Educational</option>
+                                    <option>Entertainment</option>
+                                    <option>Lifestyle</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Video Length</label>
+                                <select class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-accent focus:ring-1 focus:ring-accent">
+                                    <option>10 minutes</option>
+                                    <option>5 minutes</option>
+                                    <option>3 minutes</option>
+                                    <option>1 minute</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Platform</label>
+                                <select class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-accent focus:ring-1 focus:ring-accent">
+                                    <option>YouTube</option>
+                                    <option>TikTok</option>
+                                    <option>Instagram Reels</option>
+                                    <option>All Platforms</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex justify-center">
+                            <button class="bg-gradient-to-r from-accent to-purple-600 hover:from-purple-600 hover:to-accent text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg shadow-accent/25" data-event="click:handleCreateVideo">
+                                <i class="fas fa-magic mr-2"></i>
+                                Generate Video with AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: AutomationHero -->
+
+        <!-- Trending Topics Carousel -->
+        <!-- @COMPONENT: TrendingCarousel [horizontal scroll, topic thumbnails] -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white">Trending Topics</h2>
+                <button class="text-accent hover:text-purple-400 transition-colors" data-event="click:refreshTrends">
+                    <i class="fas fa-sync-alt mr-2"></i>Refresh
+                </button>
+            </div>
+            
+            <div class="flex space-x-4 overflow-x-auto pb-4 scrollbar-hide">
+                <!-- @MAP: trendingTopics.map(topic => ( -->
+                <div class="flex-shrink-0 bg-secondary/80 backdrop-blur-sm rounded-xl p-4 border border-gray-700 hover:border-accent transition-colors cursor-pointer min-w-[280px]" data-event="click:selectTrend">
+                    <!-- Modern gaming setup with RGB lighting and multiple monitors -->
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=280&h=160" alt="Gaming setup trending topic" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true">
+                    <h3 class="font-semibold text-white mb-1" data-bind="topic.title">Gaming Setup Reviews</h3>
+                    <p class="text-sm text-gray-400 mb-2" data-bind="topic.engagement">2.4M views • Trending</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-success/20 text-success px-2 py-1 rounded-full">High Engagement</span>
+                        <i class="fas fa-arrow-right text-accent"></i>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 bg-secondary/80 backdrop-blur-sm rounded-xl p-4 border border-gray-700 hover:border-accent transition-colors cursor-pointer min-w-[280px]">
+                    <!-- Cryptocurrency trading charts and digital coins -->
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=280&h=160" alt="Crypto trading trending topic" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true">
+                    <h3 class="font-semibold text-white mb-1">Crypto Market Analysis</h3>
+                    <p class="text-sm text-gray-400 mb-2">1.8M views • Rising</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-warning/20 text-warning px-2 py-1 rounded-full">Rising Fast</span>
+                        <i class="fas fa-arrow-right text-accent"></i>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 bg-secondary/80 backdrop-blur-sm rounded-xl p-4 border border-gray-700 hover:border-accent transition-colors cursor-pointer min-w-[280px]">
+                    <!-- Modern workspace with laptop, plants, and minimal design -->
+                    <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=280&h=160" alt="Productivity tips trending topic" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true">
+                    <h3 class="font-semibold text-white mb-1">Productivity Hacks</h3>
+                    <p class="text-sm text-gray-400 mb-2">1.2M views • Stable</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-accent/20 text-accent px-2 py-1 rounded-full">Evergreen</span>
+                        <i class="fas fa-arrow-right text-accent"></i>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 bg-secondary/80 backdrop-blur-sm rounded-xl p-4 border border-gray-700 hover:border-accent transition-colors cursor-pointer min-w-[280px]">
+                    <!-- Delicious food photography with vibrant colors -->
+                    <img src="https://pixabay.com/get/ga584891f5eada742f33a39cc94e782ce06a473483a315b208d02eb48637f37fa8e9c2a49ffba4033fe5336cc44b192bc9b11ac12f77aa62dd5c4c93481a725c2_1280.jpg" alt="Food content trending topic" class="w-full h-32 object-cover rounded-lg mb-3" data-mock-image="true">
+                    <h3 class="font-semibold text-white mb-1">Recipe Tutorials</h3>
+                    <p class="text-sm text-gray-400 mb-2">3.1M views • Hot</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-danger/20 text-danger px-2 py-1 rounded-full">Viral</span>
+                        <i class="fas fa-arrow-right text-accent"></i>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </section>
+        <!-- @END_COMPONENT: TrendingCarousel -->
+
+        <!-- Real-time Pipeline Progress -->
+        <!-- @COMPONENT: PipelineProgress [visual workflow, progress indicators] -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-white mb-6">Active Projects</h2>
+            
+            <div class="space-y-6">
+                <!-- @MAP: activeProjects.map(project => ( -->
+                <div class="bg-secondary/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-r from-accent to-purple-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-video text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white" data-bind="project.title">Gaming Setup Review #47</h3>
+                                <p class="text-sm text-gray-400" data-bind="project.platform">YouTube • 10 minutes • HD Quality</p>
+                            </div>
+                        </div>
+                        <span class="text-sm bg-warning/20 text-warning px-3 py-1 rounded-full">Processing</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <p class="text-xs text-success">Script Generated</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <p class="text-xs text-success">Assets Collected</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-warning rounded-full flex items-center justify-center mx-auto mb-2 animate-spin">
+                                <i class="fas fa-cog text-white text-xs"></i>
+                            </div>
+                            <p class="text-xs text-warning">Video Assembly</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-volume-up text-gray-400 text-xs"></i>
+                            </div>
+                            <p class="text-xs text-gray-400">Voice Synthesis</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-image text-gray-400 text-xs"></i>
+                            </div>
+                            <p class="text-xs text-gray-400">Thumbnail</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-300">Overall Progress</span>
+                            <span class="text-accent" data-bind="project.progress">68%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-accent to-purple-600 h-2 rounded-full transition-all duration-500" style="width: 68%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-400">
+                            <i class="fas fa-clock mr-1"></i>
+                            Est. completion: 4 minutes
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-white transition-colors" data-event="click:pauseProject">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-danger transition-colors" data-event="click:cancelProject">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+                
+                <div class="bg-secondary/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-r from-success to-emerald-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white">Crypto Market Analysis</h3>
+                                <p class="text-sm text-gray-400">TikTok • 3 minutes • HD Quality</p>
+                            </div>
+                        </div>
+                        <span class="text-sm bg-success/20 text-success px-3 py-1 rounded-full">Completed</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <p class="text-xs text-success">Script Generated</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <p class="text-xs text-success">Assets Collected</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <p class="text-xs text-success">Video Assembly</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <p class="text-xs text-success">Voice Synthesis</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <p class="text-xs text-success">Thumbnail</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-300">Overall Progress</span>
+                            <span class="text-success">100%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-success to-emerald-600 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-400">
+                            <i class="fas fa-check-circle mr-1 text-success"></i>
+                            Completed 2 minutes ago
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="bg-accent hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors" data-event="click:downloadVideo">
+                                <i class="fas fa-download mr-2"></i>Download
+                            </button>
+                            <button class="bg-secondary hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors" data-event="click:previewVideo">
+                                <i class="fas fa-play mr-2"></i>Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: PipelineProgress -->
+
+        <!-- Video Gallery with Thumbnail Previews -->
+        <!-- @COMPONENT: VideoGallery [grid layout, preview thumbnails, quality badges] -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white">Recent Videos</h2>
+                <div class="flex space-x-2">
+                    <button class="text-gray-400 hover:text-white p-2 rounded-lg transition-colors" data-event="click:gridView">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="text-accent p-2 rounded-lg" data-event="click:listView">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- @MAP: recentVideos.map(video => ( -->
+                <div class="bg-secondary/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-700 hover:border-accent transition-all duration-300 transform hover:scale-105" data-event="click:openVideo">
+                    <div class="relative">
+                        <!-- Dynamic thumbnail with play button overlay -->
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=225" alt="Gaming setup video thumbnail" class="w-full h-48 object-cover" data-mock-image="true" data-implementation="Use Canvas API generated thumbnail">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <button class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30">
+                                <i class="fas fa-play text-white text-lg ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 right-3 flex space-x-2">
+                            <span class="bg-success/90 text-white text-xs px-2 py-1 rounded-full">HD</span>
+                            <span class="bg-accent/90 text-white text-xs px-2 py-1 rounded-full">10min</span>
+                        </div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="bg-black/60 text-white text-xs px-2 py-1 rounded-full" data-bind="video.duration">10:24</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4">
+                        <h3 class="font-semibold text-white mb-2 line-clamp-2" data-bind="video.title">Ultimate Gaming Setup Review 2024</h3>
+                        <div class="flex items-center justify-between text-sm text-gray-400 mb-3">
+                            <span data-bind="video.platform">YouTube</span>
+                            <span data-bind="video.created">2 hours ago</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-eye text-accent"></i>
+                                <span class="text-sm text-gray-300" data-bind="video.views">1.2K views</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 hover:text-white transition-colors" data-event="click:editVideo">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-accent transition-colors" data-event="click:shareVideo">
+                                    <i class="fas fa-share"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-success transition-colors" data-event="click:downloadVideo">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-secondary/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-700 hover:border-accent transition-all duration-300 transform hover:scale-105">
+                    <div class="relative">
+                        <!-- Cryptocurrency charts and graphs -->
+                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=225" alt="Crypto analysis video thumbnail" class="w-full h-48 object-cover" data-mock-image="true">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <button class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30">
+                                <i class="fas fa-play text-white text-lg ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 right-3 flex space-x-2">
+                            <span class="bg-success/90 text-white text-xs px-2 py-1 rounded-full">HD</span>
+                            <span class="bg-accent/90 text-white text-xs px-2 py-1 rounded-full">3min</span>
+                        </div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="bg-black/60 text-white text-xs px-2 py-1 rounded-full">3:42</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4">
+                        <h3 class="font-semibold text-white mb-2 line-clamp-2">Crypto Market Analysis Today</h3>
+                        <div class="flex items-center justify-between text-sm text-gray-400 mb-3">
+                            <span>TikTok</span>
+                            <span>4 hours ago</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-eye text-accent"></i>
+                                <span class="text-sm text-gray-300">8.7K views</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 hover:text-white transition-colors">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-accent transition-colors">
+                                    <i class="fas fa-share"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-success transition-colors">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-secondary/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-700 hover:border-accent transition-all duration-300 transform hover:scale-105">
+                    <div class="relative">
+                        <!-- Modern workspace productivity setup -->
+                        <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=225" alt="Productivity tips video thumbnail" class="w-full h-48 object-cover" data-mock-image="true">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <button class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30">
+                                <i class="fas fa-play text-white text-lg ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 right-3 flex space-x-2">
+                            <span class="bg-success/90 text-white text-xs px-2 py-1 rounded-full">HD</span>
+                            <span class="bg-accent/90 text-white text-xs px-2 py-1 rounded-full">5min</span>
+                        </div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="bg-black/60 text-white text-xs px-2 py-1 rounded-full">5:18</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4">
+                        <h3 class="font-semibold text-white mb-2 line-clamp-2">10 Productivity Hacks That Work</h3>
+                        <div class="flex items-center justify-between text-sm text-gray-400 mb-3">
+                            <span>Instagram</span>
+                            <span>1 day ago</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-eye text-accent"></i>
+                                <span class="text-sm text-gray-300">15.3K views</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 hover:text-white transition-colors">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-accent transition-colors">
+                                    <i class="fas fa-share"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-success transition-colors">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </section>
+        <!-- @END_COMPONENT: VideoGallery -->
+
+        <!-- Download Dashboard -->
+        <!-- @COMPONENT: DownloadDashboard [export options, quality settings] -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-white mb-6">Export & Download</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-secondary/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                    <h3 class="text-lg font-semibold text-white mb-4">Batch Export</h3>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" class="w-4 h-4 text-accent bg-gray-700 border-gray-600 rounded focus:ring-accent" checked data-implementation="Should track selected videos">
+                                <span class="text-white">Gaming Setup Review #47</span>
+                            </div>
+                            <span class="text-xs bg-success/20 text-success px-2 py-1 rounded-full">HD</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" class="w-4 h-4 text-accent bg-gray-700 border-gray-600 rounded focus:ring-accent" checked>
+                                <span class="text-white">Crypto Market Analysis</span>
+                            </div>
+                            <span class="text-xs bg-success/20 text-success px-2 py-1 rounded-full">HD</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" class="w-4 h-4 text-accent bg-gray-700 border-gray-600 rounded focus:ring-accent">
+                                <span class="text-white">Productivity Hacks</span>
+                            </div>
+                            <span class="text-xs bg-success/20 text-success px-2 py-1 rounded-full">HD</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Quality</label>
+                            <select class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-accent">
+                                <option>1080p HD</option>
+                                <option>720p</option>
+                                <option>480p</option>
+                                <option>4K (Premium)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Format</label>
+                            <select class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-accent">
+                                <option>MP4</option>
+                                <option>MOV</option>
+                                <option>AVI</option>
+                                <option>WebM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-gradient-to-r from-accent to-purple-600 hover:from-purple-600 hover:to-accent text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300" data-event="click:batchDownload">
+                        <i class="fas fa-download mr-2"></i>
+                        Download Selected (2 videos)
+                    </button>
+                </div>
+                
+                <div class="bg-secondary/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                    <h3 class="text-lg font-semibold text-white mb-4">Platform Optimization</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-800/50 rounded-lg border border-gray-600">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fab fa-youtube text-red-500 text-xl"></i>
+                                    <span class="font-medium text-white">YouTube</span>
+                                </div>
+                                <span class="text-xs bg-success/20 text-success px-2 py-1 rounded-full">Optimized</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-3">16:9 aspect ratio, 1080p, optimized for YouTube algorithm</p>
+                            <button class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition-colors" data-event="click:exportYoutube">
+                                Export for YouTube
+                            </button>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-800/50 rounded-lg border border-gray-600">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fab fa-tiktok text-white text-xl"></i>
+                                    <span class="font-medium text-white">TikTok</span>
+                                </div>
+                                <span class="text-xs bg-warning/20 text-warning px-2 py-1 rounded-full">Auto-crop</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-3">9:16 vertical format, optimized for mobile viewing</p>
+                            <button class="w-full bg-gray-800 hover:bg-gray-700 text-white py-2 px-4 rounded-lg transition-colors" data-event="click:exportTiktok">
+                                Export for TikTok
+                            </button>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-800/50 rounded-lg border border-gray-600">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fab fa-instagram text-pink-500 text-xl"></i>
+                                    <span class="font-medium text-white">Instagram</span>
+                                </div>
+                                <span class="text-xs bg-accent/20 text-accent px-2 py-1 rounded-full">Multiple</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-3">Square, story, and reel formats available</p>
+                            <button class="w-full bg-gradient-to-r from-pink-500 to-orange-500 hover:from-orange-500 hover:to-pink-500 text-white py-2 px-4 rounded-lg transition-all" data-event="click:exportInstagram">
+                                Export for Instagram
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: DownloadDashboard -->
+
+        <!-- Technical Integration -->
+        <!-- @COMPONENT: TechnicalIntegration [API access, webhook settings] -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-white mb-6">Technical Integration</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-secondary/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                    <h3 class="text-lg font-semibold text-white mb-4">API Access</h3>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">API Endpoint</label>
+                            <div class="flex">
+                                <input type="text" value="https://api.vidcraft.ai/v1/" class="flex-1 bg-gray-800 border border-gray-600 rounded-l-lg px-3 py-2 text-white focus:border-accent" readonly data-implementation="Should display actual API endpoint">
+                                <button class="bg-accent hover:bg-purple-600 text-white px-4 py-2 rounded-r-lg transition-colors" data-event="click:copyEndpoint">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Authentication Token</label>
+                            <div class="flex">
+                                <input type="password" value="vca_1234567890abcdef..." class="flex-1 bg-gray-800 border border-gray-600 rounded-l-lg px-3 py-2 text-white focus:border-accent" readonly data-implementation="Should display masked API key">
+                                <button class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 transition-colors" data-event="click:toggleToken">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="bg-accent hover:bg-purple-600 text-white px-4 py-2 rounded-r-lg transition-colors" data-event="click:copyToken">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800/50 rounded-lg p-4 mb-4">
+                        <h4 class="font-medium text-white mb-2">Rate Limits</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-400">Requests/hour:</span>
+                                <span class="text-white ml-2">1,000</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400">Video generations/day:</span>
+                                <span class="text-white ml-2">50</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-gray-700 hover:bg-gray-600 text-white py-2 px-4 rounded-lg transition-colors" data-event="click:viewDocs">
+                        <i class="fas fa-book mr-2"></i>
+                        View API Documentation
+                    </button>
+                </div>
+                
+                <div class="bg-secondary/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                    <h3 class="text-lg font-semibold text-white mb-4">Webhook Configuration</h3>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Webhook URL</label>
+                            <input type="url" placeholder="https://your-app.com/webhooks/vidcraft" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-accent" data-implementation="Should allow webhook URL configuration">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Events to Subscribe</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-accent bg-gray-700 border-gray-600 rounded focus:ring-accent" checked>
+                                    <span class="ml-2 text-white">video.completed</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-accent bg-gray-700 border-gray-600 rounded focus:ring-accent" checked>
+                                    <span class="ml-2 text-white">video.failed</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-accent bg-gray-700 border-gray-600 rounded focus:ring-accent">
+                                    <span class="ml-2 text-white">video.processing</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-accent bg-gray-700 border-gray-600 rounded focus:ring-accent">
+                                    <span class="ml-2 text-white">trend.updated</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800/50 rounded-lg p-4 mb-4">
+                        <h4 class="font-medium text-white mb-2">Webhook Status</h4>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Last delivery:</span>
+                            <span class="text-success">2 minutes ago</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Success rate:</span>
+                            <span class="text-white">98.7%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="bg-accent hover:bg-purple-600 text-white py-2 px-4 rounded-lg transition-colors" data-event="click:saveWebhook">
+                            Save Webhook
+                        </button>
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white py-2 px-4 rounded-lg transition-colors" data-event="click:testWebhook">
+                            Test Connection
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: TechnicalIntegration -->
+
+    </main>
+    <!-- @END_COMPONENT: MainContent -->
+
+    <!-- Mobile FAB for Quick Actions -->
+    <!-- @COMPONENT: FloatingActionButton [mobile-optimized quick access] -->
+    <div class="fixed bottom-6 right-6 md:hidden">
+        <button class="w-14 h-14 bg-gradient-to-r from-accent to-purple-600 text-white rounded-full shadow-lg shadow-accent/25 flex items-center justify-center" data-event="click:quickCreate">
+            <i class="fas fa-plus text-xl"></i>
+        </button>
+    </div>
+    <!-- @END_COMPONENT: FloatingActionButton -->
+
+    <script>
+    (function() {
+        // TODO: Implement business logic, API calls, or state management
+        
+        // Simulate real-time progress updates
+        function updateProgress() {
+            const progressBars = document.querySelectorAll('[style*="width:"]');
+            // TODO: Connect to actual WebSocket for real-time updates
+        }
+        
+        // Handle trending topic refresh
+        function refreshTrendingTopics() {
+            // TODO: Fetch from Reddit/Twitter APIs
+            console.log('Refreshing trending topics...');
+        }
+        
+        // Handle video generation
+        function handleCreateVideo() {
+            // TODO: Integrate with OpenAI GPT, Pexels, Giphy APIs
+            console.log('Creating video with AI...');
+        }
+        
+        // Handle batch download
+        function handleBatchDownload() {
+            // TODO: Implement FFmpeg processing and file compression
+            console.log('Starting batch download...');
+        }
+        
+        // Mobile responsive adjustments
+        function handleResize() {
+            const isMobile = window.innerWidth < 768;
+            // TODO: Adjust layout for mobile optimization
+        }
+        
+        window.addEventListener('resize', handleResize);
+        handleResize();
+        
+        // Initialize progress polling
+        setInterval(updateProgress, 5000);
+    })();
+    </script>
+
+    <style>
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .animate-spin {
+        animation: spin 1s linear infinite;
+    }
+    </style>
+</body>
+</html>

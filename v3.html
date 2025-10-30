@@ -1,0 +1,496 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatorFlow - AI-Powered YouTube Content Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'youtube-red': '#FF0000',
+                        'youtube-dark': '#0F0F23',
+                        'youtube-gray': '#282828',
+                        'accent-blue': '#4285F4',
+                        'accent-green': '#00C851'
+                    },
+                    fontFamily: {
+                        'roboto': ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-50 font-roboto">
+    <!-- @COMPONENT: Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-youtube-red rounded-lg flex items-center justify-center">
+                            <i class="fas fa-play text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gray-900">CreatorFlow</span>
+                        <span class="text-xs bg-youtube-red text-white px-2 py-1 rounded-full">BETA</span>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-900 hover:text-youtube-red font-medium">Dashboard</a>
+                    <a href="#" class="text-gray-500 hover:text-youtube-red font-medium">Create</a>
+                    <a href="#" class="text-gray-500 hover:text-youtube-red font-medium">Analytics</a>
+                    <a href="#" class="text-gray-500 hover:text-youtube-red font-medium">Integrations</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-400 hover:text-gray-500">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <div class="w-8 h-8 bg-gray-300 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <div class="flex min-h-screen">
+        <!-- @COMPONENT: Sidebar -->
+        <aside class="w-64 bg-white shadow-sm border-r border-gray-200">
+            <div class="p-4">
+                <div class="space-y-2">
+                    <div class="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Create</div>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm text-youtube-red bg-red-50 rounded-lg">
+                        <i class="fas fa-video mr-3"></i>
+                        Video Generator
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-image mr-3"></i>
+                        Thumbnail Maker
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-closed-captioning mr-3"></i>
+                        Caption Studio
+                    </a>
+                </div>
+
+                <div class="mt-6 space-y-2">
+                    <div class="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Analytics</div>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-chart-line mr-3"></i>
+                        Performance
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-fire mr-3"></i>
+                        Trending Topics
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-search mr-3"></i>
+                        SEO Optimizer
+                    </a>
+                </div>
+
+                <div class="mt-6 space-y-2">
+                    <div class="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Data Tools</div>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-download mr-3"></i>
+                        Data Scraper
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-plug mr-3"></i>
+                        API Access
+                    </a>
+                </div>
+            </div>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <main class="flex-1 p-6">
+            <!-- Hero Section with Quick Actions -->
+            <div class="mb-8">
+                <div class="bg-gradient-to-r from-youtube-red to-red-600 rounded-xl p-6 text-white">
+                    <h1 class="text-2xl font-bold mb-2">AI-Powered YouTube Content Studio</h1>
+                    <p class="text-red-100 mb-4">Create viral videos, optimize for YouTube algorithm, and scale your content with AI automation</p>
+                    <div class="flex space-x-4">
+                        <button class="bg-white text-youtube-red px-6 py-2 rounded-lg font-medium hover:bg-gray-100 transition">
+                            <i class="fas fa-magic mr-2"></i>Generate Video
+                        </button>
+                        <button class="border border-white text-white px-6 py-2 rounded-lg font-medium hover:bg-white hover:text-youtube-red transition">
+                            <i class="fas fa-chart-bar mr-2"></i>View Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Topics Carousel -->
+            <!-- @COMPONENT: TrendingCarousel -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold text-gray-900">Trending Topics</h2>
+                    <button class="text-youtube-red hover:text-red-700 font-medium">
+                        <i class="fas fa-sync-alt mr-1"></i>Refresh
+                    </button>
+                </div>
+                <div class="flex space-x-4 overflow-x-auto pb-4">
+                    <!-- @MAP: trendingTopics.map(topic => ( -->
+                    <div class="flex-shrink-0 bg-white rounded-lg shadow-sm border border-gray-200 p-4 w-64">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-900" data-bind="topic.title">#TechReviews</span>
+                            <span class="text-xs text-green-600 bg-green-50 px-2 py-1 rounded-full">
+                                <i class="fas fa-arrow-up mr-1"></i><span data-bind="topic.growth">+24%</span>
+                            </span>
+                        </div>
+                        <div class="text-xs text-gray-500 mb-3" data-bind="topic.description">Technology product reviews and unboxings</div>
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span><i class="fas fa-eye mr-1"></i><span data-bind="topic.views">2.1M</span> views</span>
+                            <span><i class="fas fa-heart mr-1"></i><span data-bind="topic.engagement">8.5K</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-shrink-0 bg-white rounded-lg shadow-sm border border-gray-200 p-4 w-64">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-900">#Gaming</span>
+                            <span class="text-xs text-green-600 bg-green-50 px-2 py-1 rounded-full">
+                                <i class="fas fa-arrow-up mr-1"></i>+18%
+                            </span>
+                        </div>
+                        <div class="text-xs text-gray-500 mb-3">Gaming walkthroughs and reviews</div>
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span><i class="fas fa-eye mr-1"></i>1.8M views</span>
+                            <span><i class="fas fa-heart mr-1"></i>12.3K</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-shrink-0 bg-white rounded-lg shadow-sm border border-gray-200 p-4 w-64">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-900">#Cooking</span>
+                            <span class="text-xs text-red-600 bg-red-50 px-2 py-1 rounded-full">
+                                <i class="fas fa-arrow-down mr-1"></i>-5%
+                            </span>
+                        </div>
+                        <div class="text-xs text-gray-500 mb-3">Quick recipes and food hacks</div>
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span><i class="fas fa-eye mr-1"></i>950K views</span>
+                            <span><i class="fas fa-heart mr-1"></i>6.7K</span>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TrendingCarousel -->
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Video Generation Panel -->
+                <!-- @COMPONENT: VideoGenerationPanel -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-video text-youtube-red mr-2"></i>AI Video Generator
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Genre/Topic</label>
+                                <div class="flex space-x-2">
+                                    <input type="text" placeholder="Enter topic or select from trending..." 
+                                           class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-youtube-red focus:border-transparent" 
+                                           data-mock="true">
+                                    <button class="px-4 py-2 bg-youtube-red text-white rounded-lg hover:bg-red-700 transition">
+                                        <i class="fas fa-magic"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Duration</label>
+                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-youtube-red" data-mock="true">
+                                        <option>10 minutes</option>
+                                        <option>5 minutes</option>
+                                        <option>15 minutes</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Style</label>
+                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-youtube-red" data-mock="true">
+                                        <option>Faceless</option>
+                                        <option>Talking Head</option>
+                                        <option>Screen Recording</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 text-sm text-gray-600">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-youtube-red" checked data-mock="true">
+                                    Auto-generate captions
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-youtube-red" checked data-mock="true">
+                                    SEO optimization
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 text-youtube-red" data-mock="true">
+                                    Include viral memes
+                                </label>
+                            </div>
+
+                            <button class="w-full bg-youtube-red text-white py-3 rounded-lg font-medium hover:bg-red-700 transition" 
+                                    data-event="click:generateVideo" data-implementation="Should start video generation pipeline">
+                                <i class="fas fa-play mr-2"></i>Generate Video
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: VideoGenerationPanel -->
+
+                <!-- Real-time Progress Panel -->
+                <!-- @COMPONENT: ProgressPanel -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-cogs text-accent-blue mr-2"></i>Pipeline Status
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-700">Content Analysis</span>
+                                <i class="fas fa-check-circle text-accent-green"></i>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-accent-green h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-700">Script Generation</span>
+                                <div class="flex items-center">
+                                    <div class="animate-spin w-4 h-4 border-2 border-accent-blue border-t-transparent rounded-full mr-2"></div>
+                                    <span class="text-xs text-gray-500">75%</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-accent-blue h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">Voice Synthesis</span>
+                                <i class="fas fa-clock text-gray-400"></i>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gray-300 h-2 rounded-full" style="width: 25%"></div>
+                            </div>
+
+                            <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+                                <div class="flex items-center text-sm text-accent-blue">
+                                    <i class="fas fa-lightbulb mr-2"></i>
+                                    <span class="font-medium">Optimization Tip</span>
+                                </div>
+                                <p class="text-xs text-blue-700 mt-1">Adding trending keywords can increase viral potential by 23%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: ProgressPanel -->
+            </div>
+
+            <!-- Video Preview Gallery -->
+            <!-- @COMPONENT: VideoGallery -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold text-gray-900">Recent Creations</h2>
+                    <button class="text-youtube-red hover:text-red-700 font-medium">View All</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- @MAP: recentVideos.map(video => ( -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                        <!-- A modern tech workspace with multiple monitors displaying code -->
+                        <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=225" 
+                             alt="Tech workspace video thumbnail" 
+                             class="w-full h-32 object-cover" data-mock-image="true">
+                        <div class="p-4">
+                            <h4 class="font-medium text-gray-900 text-sm mb-1" data-bind="video.title">10 AI Tools Every Developer Needs</h4>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span data-bind="video.duration">9:42</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full" data-bind="video.viralScore">87% viral</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                        <!-- A gaming setup with RGB lighting and multiple screens -->
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=225" 
+                             alt="Gaming setup video thumbnail" 
+                             class="w-full h-32 object-cover" data-mock-image="true">
+                        <div class="p-4">
+                            <h4 class="font-medium text-gray-900 text-sm mb-1">Best Gaming Setup Under $1000</h4>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>8:15</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">72% viral</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                        <!-- A modern kitchen with fresh ingredients and cooking tools -->
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=225" 
+                             alt="Modern kitchen video thumbnail" 
+                             class="w-full h-32 object-cover" data-mock-image="true">
+                        <div class="p-4">
+                            <h4 class="font-medium text-gray-900 text-sm mb-1">5-Minute Healthy Meals</h4>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>6:30</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">91% viral</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                        <!-- A smartphone displaying social media apps and analytics -->
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=225" 
+                             alt="Social media analytics video thumbnail" 
+                             class="w-full h-32 object-cover" data-mock-image="true">
+                        <div class="p-4">
+                            <h4 class="font-medium text-gray-900 text-sm mb-1">Social Media Trends 2024</h4>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>12:05</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full">45% viral</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: VideoGallery -->
+
+            <!-- Analytics Dashboard Preview -->
+            <!-- @COMPONENT: AnalyticsDashboard -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-chart-line text-accent-green mr-2"></i>Performance Analytics
+                        </h3>
+                        
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-gray-900" data-bind="analytics.totalViews">2.4M</div>
+                                <div class="text-xs text-gray-500">Total Views</div>
+                                <div class="text-xs text-green-600">+12% this week</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-gray-900" data-bind="analytics.subscribers">45.2K</div>
+                                <div class="text-xs text-gray-500">Subscribers</div>
+                                <div class="text-xs text-green-600">+8% this week</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-gray-900" data-bind="analytics.engagement">7.8%</div>
+                                <div class="text-xs text-gray-500">Engagement</div>
+                                <div class="text-xs text-red-600">-2% this week</div>
+                            </div>
+                        </div>
+
+                        <!-- Simplified chart representation -->
+                        <div class="h-32 bg-gray-50 rounded-lg flex items-end justify-between p-4">
+                            <div class="w-8 bg-youtube-red rounded-t" style="height: 60%"></div>
+                            <div class="w-8 bg-youtube-red rounded-t" style="height: 80%"></div>
+                            <div class="w-8 bg-youtube-red rounded-t" style="height: 45%"></div>
+                            <div class="w-8 bg-youtube-red rounded-t" style="height: 90%"></div>
+                            <div class="w-8 bg-youtube-red rounded-t" style="height: 70%"></div>
+                            <div class="w-8 bg-youtube-red rounded-t" style="height: 85%"></div>
+                            <div class="w-8 bg-youtube-red rounded-t" style="height: 95%"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-500 mt-2">
+                            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Integration Panel -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-download text-accent-blue mr-2"></i>Data Export & Integration
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fab fa-youtube text-youtube-red mr-3"></i>
+                                    <span class="text-sm font-medium">YouTube Analytics</span>
+                                </div>
+                                <button class="px-3 py-1 bg-youtube-red text-white text-xs rounded-lg hover:bg-red-700">Export</button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-chart-bar text-accent-blue mr-3"></i>
+                                    <span class="text-sm font-medium">Trending Data</span>
+                                </div>
+                                <button class="px-3 py-1 bg-accent-blue text-white text-xs rounded-lg hover:bg-blue-600">Export</button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-hashtag text-accent-green mr-3"></i>
+                                    <span class="text-sm font-medium">SEO Keywords</span>
+                                </div>
+                                <button class="px-3 py-1 bg-accent-green text-white text-xs rounded-lg hover:bg-green-600">Export</button>
+                            </div>
+
+                            <div class="mt-6 p-4 border-2 border-dashed border-gray-200 rounded-lg text-center">
+                                <i class="fas fa-code text-gray-400 text-2xl mb-2"></i>
+                                <h4 class="font-medium text-gray-900 mb-1">API Integration</h4>
+                                <p class="text-xs text-gray-500 mb-3">Connect your tools with our REST API</p>
+                                <button class="px-4 py-2 bg-gray-900 text-white text-xs rounded-lg hover:bg-gray-800">
+                                    <i class="fas fa-key mr-1"></i>Get API Key
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: AnalyticsDashboard -->
+        </main>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (function() {
+            // Simple carousel auto-scroll for trending topics
+            const carousel = document.querySelector('.overflow-x-auto');
+            if (carousel) {
+                // Add smooth scrolling behavior
+                carousel.style.scrollBehavior = 'smooth';
+            }
+
+            // Progress bar animation simulation
+            const progressBars = document.querySelectorAll('.bg-accent-blue, .bg-accent-green');
+            progressBars.forEach(bar => {
+                bar.style.transition = 'width 0.5s ease-in-out';
+            });
+
+            // Chart animation simulation
+            const chartBars = document.querySelectorAll('[style*="height"]');
+            chartBars.forEach((bar, index) => {
+                bar.style.transition = `height 0.5s ease-in-out ${index * 0.1}s`;
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,841 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>creatorflow - Designer Data Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    primary: '#1976D2',
+                    secondary: '#424242',
+                    success: '#4CAF50',
+                    warning: '#FF9800',
+                    error: '#F44336',
+                    surface: '#FFFFFF',
+                    background: '#FAFAFA',
+                }
+            }
+        }
+    };
+    </script>
+</head>
+<body class="font-inter bg-background text-gray-900">
+    <!-- @COMPONENT: Header Navigation -->
+    <header class="bg-surface shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-database text-primary text-2xl"></i>
+                        <h1 class="text-xl font-semibold text-gray-900">DataMiner Pro</h1>
+                    </div>
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="#dashboard" class="text-primary font-medium px-3 py-2 rounded-lg bg-blue-50">Dashboard</a>
+                        <a href="#scraper" class="text-gray-600 hover:text-primary px-3 py-2 rounded-lg hover:bg-gray-50">Scraper</a>
+                        <a href="#content" class="text-gray-600 hover:text-primary px-3 py-2 rounded-lg hover:bg-gray-50">Content Gen</a>
+                        <a href="#integrations" class="text-gray-600 hover:text-primary px-3 py-2 rounded-lg hover:bg-gray-50">Integrations</a>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <button class="p-2 text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-medium">
+                        JD
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header Navigation -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- @COMPONENT: Quick Actions Bar -->
+        <div class="mb-8">
+            <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <button class="flex items-center justify-center space-x-2 bg-primary text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-play"></i>
+                        <span>Start Scraping</span>
+                    </button>
+                    <button class="flex items-center justify-center space-x-2 bg-success text-white px-4 py-3 rounded-lg hover:bg-green-600 transition-colors">
+                        <i class="fas fa-robot"></i>
+                        <span>Generate Content</span>
+                    </button>
+                    <button class="flex items-center justify-center space-x-2 bg-warning text-white px-4 py-3 rounded-lg hover:bg-orange-600 transition-colors">
+                        <i class="fas fa-download"></i>
+                        <span>Export Data</span>
+                    </button>
+                    <button class="flex items-center justify-center space-x-2 bg-gray-600 text-white px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-plug"></i>
+                        <span>API Setup</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Quick Actions Bar -->
+
+        <!-- @COMPONENT: Main Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Real-time Progress Dashboard -->
+            <div class="lg:col-span-2">
+                <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Active Projects</h3>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                            <span class="text-sm text-gray-600">Live</span>
+                        </div>
+                    </div>
+                    
+                    <!-- @MAP: activeProjects.map(project => ( -->
+                    <div class="space-y-4" data-mock="true">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-medium text-gray-900" data-bind="project.name">Tech Trends Scraper</h4>
+                                <span class="text-sm text-success font-medium">Running</span>
+                            </div>
+                            <div class="flex items-center space-x-4 mb-3">
+                                <div class="flex items-center space-x-1 text-sm text-gray-600">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-bind="project.runtime">2h 34m</span>
+                                </div>
+                                <div class="flex items-center space-x-1 text-sm text-gray-600">
+                                    <i class="fas fa-database"></i>
+                                    <span data-bind="project.records">1,247 records</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 73%" data-bind="project.progress"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>73% Complete</span>
+                                <span>~1h remaining</span>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-medium text-gray-900">Lifestyle Content Generator</h4>
+                                <span class="text-sm text-warning font-medium">Processing</span>
+                            </div>
+                            <div class="flex items-center space-x-4 mb-3">
+                                <div class="flex items-center space-x-1 text-sm text-gray-600">
+                                    <i class="fas fa-video"></i>
+                                    <span>3/5 videos</span>
+                                </div>
+                                <div class="flex items-center space-x-1 text-sm text-gray-600">
+                                    <i class="fas fa-microphone"></i>
+                                    <span>AI voice synthesis</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-warning h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>45% Complete</span>
+                                <span>~2h remaining</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Statistics Card -->
+            <div class="space-y-6">
+                <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Today's Stats</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-download text-primary"></i>
+                                <span class="text-sm text-gray-600">Data Scraped</span>
+                            </div>
+                            <span class="font-semibold text-gray-900" data-bind="stats.dataScraped">15.2k</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-video text-success"></i>
+                                <span class="text-sm text-gray-600">Videos Created</span>
+                            </div>
+                            <span class="font-semibold text-gray-900" data-bind="stats.videosCreated">24</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-cloud-upload text-warning"></i>
+                                <span class="text-sm text-gray-600">API Calls</span>
+                            </div>
+                            <span class="font-semibold text-gray-900" data-bind="stats.apiCalls">1,879</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-gray-500"></i>
+                                <span class="text-sm text-gray-600">Processing Time</span>
+                            </div>
+                            <span class="font-semibold text-gray-900" data-bind="stats.processingTime">4h 12m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Downloads -->
+                <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Downloads</h3>
+                    <div class="space-y-3">
+                        <!-- @MAP: recentDownloads.map(download => ( -->
+                        <div class="flex items-center space-x-3" data-mock="true">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-file-video text-primary"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-gray-900 truncate" data-bind="download.filename">tech_trends_video_1080p.mp4</p>
+                                <p class="text-xs text-gray-500" data-bind="download.size">24.7 MB • HD Quality</p>
+                            </div>
+                            <button class="text-primary hover:text-blue-700">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-file-csv text-success"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-gray-900 truncate">reddit_data_export.csv</p>
+                                <p class="text-xs text-gray-500">1.2 MB • 5,430 records</p>
+                            </div>
+                            <button class="text-primary hover:text-blue-700">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Main Dashboard Grid -->
+
+        <!-- @COMPONENT: Data Scraping Interface -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Scraping Configuration -->
+            <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Data Scraping Setup</h3>
+                
+                <form class="space-y-4">
+                    <!-- @STATE: selectedSources:array = [] -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Data Sources</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center space-x-2 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" class="text-primary focus:ring-primary" data-mock="true" checked>
+                                <i class="fab fa-reddit text-orange-500"></i>
+                                <span class="text-sm font-medium">Reddit</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" class="text-primary focus:ring-primary" data-mock="true" checked>
+                                <i class="fab fa-twitter text-blue-400"></i>
+                                <span class="text-sm font-medium">Twitter</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" class="text-primary focus:ring-primary" data-mock="true">
+                                <i class="fab fa-youtube text-red-500"></i>
+                                <span class="text-sm font-medium">YouTube</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="checkbox" class="text-primary focus:ring-primary" data-mock="true">
+                                <i class="fab fa-instagram text-pink-500"></i>
+                                <span class="text-sm font-medium">Instagram</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="genre" class="block text-sm font-medium text-gray-700 mb-2">Content Genre</label>
+                        <select id="genre" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                            <option>Technology</option>
+                            <option>Lifestyle</option>
+                            <option>Facts & Science</option>
+                            <option>Entertainment</option>
+                            <option>Business</option>
+                            <option>Health & Fitness</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="keywords" class="block text-sm font-medium text-gray-700 mb-2">Keywords (optional)</label>
+                        <input type="text" id="keywords" placeholder="AI, machine learning, innovation..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="timeframe" class="block text-sm font-medium text-gray-700 mb-2">Timeframe</label>
+                            <select id="timeframe" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                <option>Last 24 hours</option>
+                                <option>Last week</option>
+                                <option>Last month</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="maxResults" class="block text-sm font-medium text-gray-700 mb-2">Max Results</label>
+                            <input type="number" id="maxResults" value="1000" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-event="click:startScraping">
+                        <i class="fas fa-search mr-2"></i>
+                        Start Scraping
+                    </button>
+                </form>
+            </div>
+
+            <!-- Trending Topics Grid -->
+            <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900">Trending Topics</h3>
+                    <button class="text-primary hover:text-blue-700 text-sm font-medium" data-event="click:refreshTrends">
+                        <i class="fas fa-sync-alt mr-1"></i>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <!-- @MAP: trendingTopics.map(topic => ( -->
+                    <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer" data-mock="true" data-event="click:selectTopic">
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-arrow-up text-success text-sm"></i>
+                                <span class="text-sm font-medium text-success" data-bind="topic.rank">#1</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900" data-bind="topic.title">AI-Generated Art Controversy</p>
+                                <p class="text-xs text-gray-500" data-bind="topic.engagement">15.7k mentions • 89% positive</p>
+                            </div>
+                        </div>
+                        <button class="text-primary hover:text-blue-700">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-arrow-up text-success text-sm"></i>
+                                <span class="text-sm font-medium text-success">#2</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Remote Work Productivity Tips</p>
+                                <p class="text-xs text-gray-500">12.3k mentions • 94% positive</p>
+                            </div>
+                        </div>
+                        <button class="text-primary hover:text-blue-700">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-arrow-down text-warning text-sm"></i>
+                                <span class="text-sm font-medium text-warning">#3</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Sustainable Tech Solutions</p>
+                                <p class="text-xs text-gray-500">9.8k mentions • 87% positive</p>
+                            </div>
+                        </div>
+                        <button class="text-primary hover:text-blue-700">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Data Scraping Interface -->
+
+        <!-- @COMPONENT: Content Generation Studio -->
+        <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+            <h3 class="text-lg font-semibold text-gray-900 mb-6">AI Content Generation Studio</h3>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Script Generation -->
+                <div class="lg:col-span-2">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-medium text-gray-900">AI Script Generator</h4>
+                            <div class="flex items-center space-x-2">
+                                <select class="text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                                    <option>10 minutes</option>
+                                    <option>5 minutes</option>
+                                    <option>15 minutes</option>
+                                </select>
+                                <button class="bg-primary text-white px-3 py-1 rounded text-sm hover:bg-blue-700" data-event="click:generateScript">
+                                    Generate
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 rounded-lg p-4 h-64 overflow-y-auto" data-mock="true">
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-primary text-white px-2 py-1 rounded text-xs font-medium">HOOK</span>
+                                    <p class="text-gray-700">"Did you know that AI-generated art is now selling for millions? But there's a controversy brewing that could change everything..."</p>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-success text-white px-2 py-1 rounded text-xs font-medium">INTRO</span>
+                                    <p class="text-gray-700">"Welcome back to Tech Trends! Today we're diving deep into the world of AI art and the heated debates surrounding its authenticity and impact on traditional artists..."</p>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-warning text-white px-2 py-1 rounded text-xs font-medium">MAIN</span>
+                                    <p class="text-gray-700">"Let's start with the facts. In March 2023, an AI-generated artwork sold for $432,500 at Christie's auction house..."</p>
+                                </div>
+                                <!-- More script content would continue here -->
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center space-x-4 text-sm text-gray-600">
+                                <span><i class="fas fa-clock mr-1"></i>~10:30 minutes</span>
+                                <span><i class="fas fa-font mr-1"></i>1,247 words</span>
+                                <span><i class="fas fa-chart-line mr-1"></i>High engagement potential</span>
+                            </div>
+                            <button class="text-primary hover:text-blue-700 font-medium" data-event="click:exportScript">
+                                <i class="fas fa-download mr-1"></i>
+                                Export Script
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Settings -->
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-medium text-gray-900 mb-3">Video Settings</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Voice Style</label>
+                                <select class="w-full text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                                    <option>Professional Male</option>
+                                    <option>Professional Female</option>
+                                    <option>Casual Male</option>
+                                    <option>Casual Female</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Video Style</label>
+                                <select class="w-full text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                                    <option>Stock Footage + Memes</option>
+                                    <option>Stock Footage Only</option>
+                                    <option>Animation + Graphics</option>
+                                    <option>Text + Images</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Export Format</label>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <label class="flex items-center space-x-2">
+                                        <input type="checkbox" class="text-primary" data-mock="true" checked>
+                                        <span class="text-sm">YouTube (16:9)</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2">
+                                        <input type="checkbox" class="text-primary" data-mock="true">
+                                        <span class="text-sm">TikTok (9:16)</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2">
+                                        <input type="checkbox" class="text-primary" data-mock="true">
+                                        <span class="text-sm">Instagram (1:1)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-success text-white py-3 px-4 rounded-lg hover:bg-green-600 transition-colors font-medium" data-event="click:startVideoGeneration">
+                        <i class="fas fa-video mr-2"></i>
+                        Create Video
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Content Generation Studio -->
+
+        <!-- @COMPONENT: Professional Video Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Video Preview Player -->
+            <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Video Preview</h3>
+                
+                <div class="relative bg-gray-900 rounded-lg overflow-hidden aspect-video mb-4">
+                    <!-- Video preview placeholder with controls -->
+                    <!-- Professional tech office workspace with multiple monitors -->
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=675" alt="Tech workspace with monitors" class="w-full h-full object-cover" data-mock-image="true" data-implementation="Replace with actual video player component" />
+                    
+                    <!-- Video overlay controls -->
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <button class="w-16 h-16 bg-white bg-opacity-90 rounded-full flex items-center justify-center hover:bg-opacity-100 transition-all">
+                            <i class="fas fa-play text-2xl text-gray-800 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Video progress bar -->
+                    <div class="absolute bottom-0 left-0 right-0 p-4">
+                        <div class="flex items-center space-x-3 text-white text-sm">
+                            <span>2:34</span>
+                            <div class="flex-1 bg-white bg-opacity-30 rounded-full h-1">
+                                <div class="bg-white h-1 rounded-full" style="width: 25%"></div>
+                            </div>
+                            <span>10:30</span>
+                            <button class="text-white hover:text-gray-300">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="text-white hover:text-gray-300">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quality indicator -->
+                    <div class="absolute top-4 right-4">
+                        <span class="bg-primary text-white px-2 py-1 rounded text-xs font-medium">HD 1080p</span>
+                    </div>
+                </div>
+                
+                <!-- Video details -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-medium text-gray-900" data-bind="video.title">AI Art Revolution: The Controversy Explained</h4>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs bg-success text-white px-2 py-1 rounded">Ready</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 text-sm text-gray-600">
+                        <div>
+                            <span class="font-medium">Duration:</span>
+                            <br>10:30
+                        </div>
+                        <div>
+                            <span class="font-medium">Quality:</span>
+                            <br>1080p HD
+                        </div>
+                        <div>
+                            <span class="font-medium">Size:</span>
+                            <br>127 MB
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Interface -->
+            <div class="space-y-6">
+                <!-- Caption Preview -->
+                <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h4 class="font-medium text-gray-900 mb-3">Auto-Generated Captions</h4>
+                    <div class="bg-gray-50 rounded-lg p-3 h-32 overflow-y-auto text-sm">
+                        <div class="space-y-2" data-mock="true">
+                            <div class="flex items-start space-x-2">
+                                <span class="text-xs text-gray-500 font-mono">00:05</span>
+                                <p class="text-gray-700">Did you know that AI-generated art is now selling for millions?</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-xs text-gray-500 font-mono">00:12</span>
+                                <p class="text-gray-700">But there's a controversy brewing that could change everything.</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-xs text-gray-500 font-mono">00:18</span>
+                                <p class="text-gray-700">Welcome back to Tech Trends! Today we're diving deep...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="text-xs text-gray-500">Auto-synced • 95% accuracy</span>
+                        <button class="text-primary hover:text-blue-700 text-sm font-medium">
+                            <i class="fas fa-edit mr-1"></i>Edit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Download Options -->
+                <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h4 class="font-medium text-gray-900 mb-4">Download Options</h4>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <i class="fab fa-youtube text-red-500 text-xl"></i>
+                                <div>
+                                    <p class="text-sm font-medium">YouTube (1080p)</p>
+                                    <p class="text-xs text-gray-500">16:9 • 127 MB • With captions</p>
+                                </div>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm" data-event="click:downloadVideo">
+                                Download
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <i class="fab fa-tiktok text-black text-xl"></i>
+                                <div>
+                                    <p class="text-sm font-medium">TikTok (1080p)</p>
+                                    <p class="text-xs text-gray-500">9:16 • 89 MB • Optimized</p>
+                                </div>
+                            </div>
+                            <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm" data-event="click:generateFormat">
+                                Generate
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <i class="fab fa-instagram text-pink-500 text-xl"></i>
+                                <div>
+                                    <p class="text-sm font-medium">Instagram (1080p)</p>
+                                    <p class="text-xs text-gray-500">1:1 • 95 MB • Square format</p>
+                                </div>
+                            </div>
+                            <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm">
+                                Generate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Professional Video Preview -->
+
+        <!-- @COMPONENT: Technical Integration Panel -->
+        <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">API Integration & Technical Access</h3>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-600">API Status:</span>
+                    <div class="flex items-center space-x-1">
+                        <div class="w-2 h-2 bg-success rounded-full"></div>
+                        <span class="text-sm text-success font-medium">Active</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- API Configuration -->
+                <div class="lg:col-span-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-medium text-gray-900 mb-3">REST API</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Endpoint:</span>
+                                    <code class="bg-gray-100 px-2 py-1 rounded text-xs">api.dataminer.pro/v1</code>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Rate Limit:</span>
+                                    <span class="text-gray-900">1000 req/hour</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Usage Today:</span>
+                                    <span class="text-gray-900">247/1000</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-3 bg-gray-100 text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-200 transition-colors text-sm" data-event="click:viewApiDocs">
+                                <i class="fas fa-book mr-2"></i>
+                                View Documentation
+                            </button>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h4 class="font-medium text-gray-900 mb-3">Webhooks</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Active Hooks:</span>
+                                    <span class="text-gray-900">3</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Success Rate:</span>
+                                    <span class="text-success">99.2%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Last Trigger:</span>
+                                    <span class="text-gray-900">2 min ago</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-3 bg-gray-100 text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-200 transition-colors text-sm" data-event="click:manageWebhooks">
+                                <i class="fas fa-cog mr-2"></i>
+                                Manage Webhooks
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Code Examples -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-medium text-gray-900">Integration Examples</h4>
+                            <select class="text-sm border border-gray-300 rounded px-2 py-1" data-mock="true">
+                                <option>JavaScript</option>
+                                <option>Python</option>
+                                <option>cURL</option>
+                                <option>PHP</option>
+                            </select>
+                        </div>
+                        <div class="bg-gray-900 rounded-lg p-4 text-sm overflow-x-auto">
+                            <pre class="text-green-400" data-mock="true"><code>// Start a new scraping job
+const response = await fetch('https://api.dataminer.pro/v1/scrape', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    sources: ['reddit', 'twitter'],
+    genre: 'technology',
+    timeframe: '24h',
+    maxResults: 1000
+  })
+});
+
+const job = await response.json();
+console.log('Job ID:', job.id);</code></pre>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between">
+                            <div class="text-xs text-gray-500">
+                                Full documentation available with authentication, rate limiting, and error handling examples
+                            </div>
+                            <button class="text-primary hover:text-blue-700 text-sm font-medium" data-event="click:copyCode">
+                                <i class="fas fa-copy mr-1"></i>Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Connection Status & Tools -->
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-medium text-gray-900 mb-3">Connected Services</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fab fa-github text-gray-900"></i>
+                                    <span class="text-sm">GitHub</span>
+                                </div>
+                                <span class="text-xs bg-success text-white px-2 py-1 rounded">Connected</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fab fa-slack text-purple-600"></i>
+                                    <span class="text-sm">Slack</span>
+                                </div>
+                                <span class="text-xs bg-success text-white px-2 py-1 rounded">Connected</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fab fa-discord text-indigo-600"></i>
+                                    <span class="text-sm">Discord</span>
+                                </div>
+                                <button class="text-xs text-primary hover:text-blue-700">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-medium text-gray-900 mb-3">Developer Tools</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-2 hover:bg-gray-50 rounded text-sm flex items-center space-x-2" data-event="click:openApiTester">
+                                <i class="fas fa-flask text-primary"></i>
+                                <span>API Tester</span>
+                            </button>
+                            <button class="w-full text-left p-2 hover:bg-gray-50 rounded text-sm flex items-center space-x-2" data-event="click:downloadSDK">
+                                <i class="fas fa-download text-primary"></i>
+                                <span>Download SDK</span>
+                            </button>
+                            <button class="w-full text-left p-2 hover:bg-gray-50 rounded text-sm flex items-center space-x-2" data-event="click:viewLogs">
+                                <i class="fas fa-list text-primary"></i>
+                                <span>API Logs</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Technical Integration Panel -->
+    </div>
+
+    <!-- @COMPONENT: Mobile Bottom Navigation (visible on mobile only) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-surface border-t border-gray-200 md:hidden" style="padding-bottom: env(safe-area-inset-bottom);">
+        <div class="grid grid-cols-4 gap-1 p-2">
+            <button class="flex flex-col items-center space-y-1 p-2 text-primary bg-blue-50 rounded-lg">
+                <i class="fas fa-tachometer-alt text-lg"></i>
+                <span class="text-xs font-medium">Dashboard</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 p-2 text-gray-600">
+                <i class="fas fa-search text-lg"></i>
+                <span class="text-xs">Scrape</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 p-2 text-gray-600">
+                <i class="fas fa-video text-lg"></i>
+                <span class="text-xs">Create</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 p-2 text-gray-600">
+                <i class="fas fa-plug text-lg"></i>
+                <span class="text-xs">API</span>
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Mobile Bottom Navigation -->
+
+    <script>
+    (function() {
+        // TODO: Implement real-time progress updates, API integration, and form handling
+        // TODO: Add WebSocket connections for live data updates
+        // TODO: Implement file upload and download functionality
+        // TODO: Add video player controls and caption editing
+        // TODO: Integrate with actual AI services for content generation
+        
+        // Simple demo interactions for mockup purposes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click handlers for demonstration
+            const buttons = document.querySelectorAll('[data-event^="click:"]');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const action = this.getAttribute('data-event').split(':')[1];
+                    console.log(`Action triggered: ${action}`);
+                    
+                    // Show visual feedback
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }, 1500);
+                });
+            });
+            
+            // Auto-refresh progress indicators every 5 seconds
+            setInterval(() => {
+                const progressBars = document.querySelectorAll('[style*="width:"]');
+                progressBars.forEach(bar => {
+                    const currentWidth = parseInt(bar.style.width);
+                    if (currentWidth < 100) {
+                        const newWidth = Math.min(currentWidth + Math.random() * 5, 100);
+                        bar.style.width = newWidth + '%';
+                    }
+                });
+            }, 5000);
+        });
+    })();
+    </script>
+</body>
+</html>
